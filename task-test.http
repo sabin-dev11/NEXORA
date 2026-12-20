@@ -1,0 +1,97 @@
+
+### NEXORA TASK API TESTING
+
+@baseUrl = http://localhost:5000
+@token = YOUR_JWT_TOKEN_HERE
+@taskId = 6b27c65de63e280441654226
+
+###
+
+### 1. TEST TASK ACCESS WITHOUT TOKEN
+### Expected: 401 Unauthorized
+
+GET {{baseUrl}}/api/tasks
+
+###
+
+### 2. CREATE A NEW TASK
+### Expected: 201 Created
+
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "title": "Complete NEXORA Assignment",
+    "description": "Finish backend API and frontend development.",
+    "dueDate": "2026-12-25"
+}
+
+###
+
+### 3. GET ALL TASKS
+### Expected: 200 OK
+
+GET {{baseUrl}}/api/tasks
+Authorization: Bearer {{token}}
+
+###
+
+### 4. GET INCOMPLETE TASKS
+### Expected: 200 OK
+
+GET {{baseUrl}}/api/tasks?completed=false
+Authorization: Bearer {{token}}
+
+###
+
+### 5. GET COMPLETED TASKS
+### Expected: 200 OK
+
+GET {{baseUrl}}/api/tasks?completed=true
+Authorization: Bearer {{token}}
+
+###
+
+### 6. GET ONE TASK
+### Expected: 200 OK
+
+GET {{baseUrl}}/api/tasks/{{taskId}}
+Authorization: Bearer {{token}}
+
+###
+
+### 7. UPDATE TASK
+### Expected: 200 OK
+
+PUT {{baseUrl}}/api/tasks/{{taskId}}
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "title": "Complete NEXORA Full Stack Assignment",
+    "description": "Finish backend, frontend, and documentation.",
+    "dueDate": "2026-12-28",
+    "isCompleted": false
+}
+
+###
+
+### 8. MARK TASK AS COMPLETED
+### Expected: 200 OK
+
+PATCH {{baseUrl}}/api/tasks/{{taskId}}
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "isCompleted": true
+}
+
+###
+
+### 9. DELETE TASK
+### Expected: 200 OK
+
+DELETE {{baseUrl}}/api/tasks/{{taskId}}
+Authorization: Bearer {{token}}

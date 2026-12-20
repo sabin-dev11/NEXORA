@@ -1,0 +1,39 @@
+
+### 1. REGISTER USER
+
+POST http://localhost:5000/api/auth/register
+Content-Type: application/json
+
+{
+    "name": "NEXORA Test User",
+    "email": "nexora.test@example.com",
+    "password": "YOUR_TEST_PASSWORD_HERE!"
+}
+
+###
+
+### 2. LOGIN USER
+
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "nexora.test@example.com",
+    "password": "YOUR_TEST_PASSWORD_HEREd!"
+}
+
+###
+
+### 3. DASHBOARD WITHOUT TOKEN
+### Expected: 401 Unauthorized
+
+GET http://localhost:5000/api/dashboard
+
+###
+
+### 4. DASHBOARD WITH TOKEN
+### Expected: 200 OK
+### Paste your NEW login token locally.
+
+GET http://localhost:5000/api/dashboard
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMjdiZmZmNTQwNjIxZTVkNWE1MzRlNiIsImlhdCI6MTc5Nzc2ODAwMCwiZXhwIjoxNzk3ODU0NDAwfQ.rM8a5NPbHtcMU1Vc693E2SpExYoIHbe96RNfTTe7u6Q
